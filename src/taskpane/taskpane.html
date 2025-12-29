@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Excel Click to Call</title>
+
+    <link rel="stylesheet" href="taskpane.css" />
+</head>
+
+<body>
+    <div class="container">
+        <h2>Click-to-Call</h2>
+
+        <!-- Call method switch -->
+        <div class="switchRow">
+            <div class="switchText">
+                <div class="switchTitle">Call via TEL:</div>
+                <div class="switchDesc">Uses your computer’s default dialer/softphone (tel:)</div>
+            </div>
+
+            <label class="switch">
+                <input id="modeTel" type="checkbox" />
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <!-- URL template (hidden when TEL switch is ON) -->
+        <div id="tplWrap">
+            <label for="tpl">Call URL Template</label>
+            <input id="tpl" type="text" placeholder="https://pbx.example.com/click?to={{NUMBER}}" />
+            <div class="help">Use <b>{{NUMBER}}</b> placeholder. We send a GET request (fire-and-forget).</div>
+        </div>
+
+        <div class="card">
+            <div class="cardTitle">Dial / Search</div>
+            <div class="cardBody">
+
+                <label for="mainInput">Number or Search</label>
+
+                <div class="inputWrap">
+                    <input id="mainInput" type="text" placeholder="Type a number or search…" autocomplete="off" />
+
+                    <div id="popover" class="popover hidden">
+                        <div class="popoverHeader">
+                            <div class="popoverTitle">Matches</div>
+                            <div class="popoverHint" id="popoverHint">Start typing… (auto-indexes)</div>
+                        </div>
+                        <div id="popoverList" class="popoverList"></div>
+                    </div>
+                </div>
+
+                <div class="dialActions">
+                    <button id="dialCall" class="primary" type="button">Call</button>
+                    <button id="dialBk" type="button">⌫</button>
+                    <button id="dialClear" type="button">Clear</button>
+                    <button id="callSelected" type="button">Call Selected Cell</button>
+                </div>
+
+                <div class="pad">
+                    <button data-k="1" type="button">1</button><button data-k="2" type="button">2</button><button
+                        data-k="3" type="button">3</button>
+                    <button data-k="4" type="button">4</button><button data-k="5" type="button">5</button><button
+                        data-k="6" type="button">6</button>
+                    <button data-k="7" type="button">7</button><button data-k="8" type="button">8</button><button
+                        data-k="9" type="button">9</button>
+                    <button data-k="*" type="button">*</button><button data-k="0" type="button">0</button><button
+                        data-k="#" type="button">#</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="cardTitle">Row Details (click any phone-like value to call)</div>
+            <div class="cardBody">
+                <div id="detail" class="detail">
+                    <div class="empty">Pick a row from the popover to view details.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <script src="taskpane.js"></script>
+</body>
+
+</html>
